@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/highlight_color" />
+            <corners android:radius="@dimen/drag_bar_height" />
+        </shape>
+    </item>
+    <item android:state_pressed="false">
+        <shape>
+            <solid android:color="@color/color_000000_20" />
+            <corners android:radius="@dimen/drag_bar_height" />
+        </shape>
+    </item>
+</selector>

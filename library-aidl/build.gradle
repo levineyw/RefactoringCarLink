@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.library'
+    id("com.google.devtools.ksp") version "1.8.21-1.0.11"
+}
+
+android {
+    namespace 'com.bicv.carlink.library_aidl'
+    compileSdk 33
+
+    defaultConfig {
+        minSdk 30
+        targetSdk 33
+        sourceSets {
+            main {
+                aidl.srcDirs = ['src/main/aidl']
+            }
+        }
+    }
+
+    buildFeatures{
+        aidl true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+}
+
+def packageName = 'CarLink-AIDL'
+def versionName = android.defaultConfig.versionName
+
+tasks.register('createAAR') {
+    group = "Custom"
+    description = "Generate AAR file, 此项目提供给他们要用agp7.4.2 gradle7.6.1打包"
+    dependsOn(':library-aidl:assembleRelease')
+
+    doLast {
+        def outputDir = file("$buildDir/outputs/aar")
+        def releaseAar = file("$outputDir/${project.name}-release.aar")
+        def newFileName = "${packageName}-${versionName}-release.aar"
+        def newFile = file("$outputDir/$newFileName")
+
+        if (newFile.exists()) {
+            newFile.delete()
+        }
+
+        if (releaseAar.exists()) {
+            releaseAar.renameTo(newFile)
+            logger.lifecycle("AAR file has been renamed to: $newFileName")
+        } else {
+            logger.lifecycle("AAR file not found")
+        }
+    }
+}
+
+tasks.register('createJAR', Jar) {
+    group = "Custom"
+    description = "Generate JAR file, 此项目提供给他们要用agp7.4.2 gradle7.6.1打包"
+    dependsOn(':library-aidl:assembleRelease')
+
+    // 若换老版本，须执行完assembleRelease任务后，再酌情修改下方添加的路径，不同版本会有变化。
+    with {
+//        from android.sourceSets.main.java.srcDirs
+//        from android.sourceSets.main.resources.srcDirs
+        from("$buildDir/intermediates/javac/release/classes")
+        from("$buildDir/generated/aidl_source_output_dir/release/out")
+    }
+
+    destinationDirectory.set(layout.buildDirectory.dir("outputs/jar"))
+
+    doLast {
+        def jarFile = archiveFile.get().asFile
+        def renamedJarFile = jarFile.parentFile.toPath().resolve("${packageName}-${versionName}-release.jar").toFile()
+
+        if (renamedJarFile.exists()) {
+            renamedJarFile.delete()
+        }
+
+        jarFile.renameTo(renamedJarFile)
+        logger.lifecycle("JAR file has been renamed to: ${renamedJarFile.name}")
+    }
+}

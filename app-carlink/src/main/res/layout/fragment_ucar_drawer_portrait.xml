@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstl_music_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/layer_list_bg_music"
+        android:paddingVertical="12dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cstl_music_info_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="24dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_horizontal_line_one"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent=".5" />
+
+            <ImageView
+                android:id="@+id/iv_music_cover"
+                android:layout_width="wrap_content"
+                android:layout_height="76dp"
+                android:layout_marginVertical="6dp"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ucar"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iv_music_cover_badge"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_margin="6dp"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ucar"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_music_cover"
+                app:layout_constraintRight_toRightOf="@+id/iv_music_cover" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_music_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="24dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="18px"
+                app:calcMode="BY_SIZE"
+                app:calcTextSizeBySize="720"
+                app:layout_constraintBottom_toTopOf="@+id/gd_horizontal_line_one"
+                app:layout_constraintLeft_toRightOf="@+id/iv_music_cover"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_music_artist"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="24dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#333333"
+                android:textSize="16px"
+                app:calcMode="BY_SIZE"
+                app:calcTextSizeBySize="720"
+                app:layout_constraintLeft_toRightOf="@+id/iv_music_cover"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/gd_horizontal_line_one" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ImageView
+            android:id="@+id/iv_music_play_previous"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginLeft="24dp"
+            android:layout_marginRight="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?selectableItemBackground"
+            android:src="@drawable/ic_play_previous"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toLeftOf="@+id/iv_music_play"
+            app:layout_constraintTop_toBottomOf="@+id/cstl_music_info_container" />
+
+        <ImageView
+            android:id="@+id/iv_music_play"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginRight="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?selectableItemBackground"
+            android:src="@drawable/ic_play"
+            app:layout_constraintLeft_toRightOf="@+id/iv_music_play_previous"
+            app:layout_constraintRight_toLeftOf="@+id/iv_music_play_next"
+            app:layout_constraintTop_toBottomOf="@+id/cstl_music_info_container" />
+
+        <ImageView
+            android:id="@+id/iv_music_play_next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginRight="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?selectableItemBackground"
+            android:src="@drawable/ic_play_next"
+            app:layout_constraintLeft_toRightOf="@+id/iv_music_play"
+            app:layout_constraintRight_toLeftOf="@+id/iv_music_favorite"
+            app:layout_constraintTop_toBottomOf="@+id/cstl_music_info_container" />
+
+        <ImageView
+            android:id="@+id/iv_music_favorite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginRight="24dp"
+            android:adjustViewBounds="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?selectableItemBackground"
+            android:padding="12dp"
+            android:src="@drawable/ic_baseline_favorite_border_24"
+            app:layout_constraintBottom_toBottomOf="@+id/iv_music_play_next"
+            app:layout_constraintLeft_toRightOf="@+id/iv_music_play_next"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/iv_music_play_next" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cstl_control_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_bg_navigation"
+        android:padding="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cstl_navigation_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_horizontal_line_two"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent=".5" />
+
+            <ImageView
+                android:id="@+id/iv_navigation_icon"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_marginLeft="12dp"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_baseline_navigation_24_white"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_navigation_title1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginBottom="3dp"
+                android:textColor="@color/white"
+                android:textSize="28px"
+                app:calcMode="BY_SIZE"
+                app:calcTextSizeBySize="720"
+                app:layout_constraintBottom_toBottomOf="@+id/gd_horizontal_line_two"
+                app:layout_constraintLeft_toRightOf="@+id/iv_navigation_icon"
+                app:layout_constraintTop_toTopOf="@+id/iv_navigation_icon" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_navigation_title2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginTop="3dp"
+                android:textColor="@color/white"
+                android:textSize="26px"
+                app:calcMode="BY_SIZE"
+                app:calcTextSizeBySize="720"
+                app:layout_constraintBottom_toBottomOf="@+id/iv_navigation_icon"
+                app:layout_constraintLeft_toRightOf="@+id/iv_navigation_icon"
+                app:layout_constraintTop_toBottomOf="@+id/gd_horizontal_line_two" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_bluetooth_device_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@+id/cstl_control_container"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/share_network_content" />
+
+    <TextView
+        android:id="@+id/share_network_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:scaleX="1.2"
+        android:scaleY="1.2"
+        android:text="@string/share_network_title"
+        android:textColor="@color/black"
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="@+id/share_network_content"
+        app:layout_constraintTop_toBottomOf="@+id/cstl_music_container" />
+
+    <TextView
+        android:id="@+id/share_network_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:scaleX="1"
+        android:scaleY="1"
+        android:text="@string/share_network_text"
+        android:visibility="invisible"
+        android:textColor="@color/cardview_dark_background"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.097"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/share_network_title" />
+
+    <Switch
+        android:id="@+id/share_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="9dp"
+        android:layout_marginEnd="41dp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="@+id/cstl_music_container"
+        app:layout_constraintTop_toBottomOf="@+id/cstl_music_container" />
+</androidx.constraintlayout.widget.ConstraintLayout>

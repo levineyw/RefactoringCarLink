@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.bicv.carlink"
+    android:sharedUserId="android.uid.system">
+
+    <uses-sdk tools:overrideLibrary="com.easy.logger" />
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission
+        android:name="android.permission.MANAGE_USB"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <queries>
+        <package android:name="com.baidu.BaiduMap" />
+        <package android:name="com.autonavi.minimap" />
+    </queries>
+    <application
+        android:name=".MyApplication"
+        android:allowBackup="true"
+        android:extractNativeLibs="true"
+        android:icon="@drawable/ucar"
+        android:label="@string/app_name"
+        android:resizeableActivity="false"
+        android:roundIcon="@drawable/ucar"
+        android:supportsRtl="true"
+        android:theme="@style/NoTitle_FullScreen">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:exported="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".app.multi.container.UCarContainerOneActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_one" />
+        <activity
+            android:name=".app.multi.container.UCarContainerTwoActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_two" />
+        <activity
+            android:name=".app.multi.container.UCarContainerThirdActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_third" />
+        <activity
+            android:name=".app.multi.container.UCarContainerFourActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_four" />
+        <activity
+            android:name=".app.multi.container.UCarContainerFiveActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_five" />
+        <activity
+            android:name=".app.multi.container.UCarContainerSixActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.bicv.carlink.task_six" />
+        <activity
+            android:name=".app.floating.UCarFullScreenSurfaceActivity"
+            android:configChanges="uiMode|orientation|screenSize"
+            android:launchMode="singleInstance"
+            android:screenOrientation="landscape"
+            android:taskAffinity="com.bicv.carlink.floating"
+            android:theme="@style/Translucent" />
+        <activity
+            android:name="com.bicv.carlink.sharenetwork.VpnRequestActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.ShareNetwork" />
+    </application>
+
+</manifest>

@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_dialog_config_root_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_color">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent=".95">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_center_line"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".5" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_video_width"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/expect_width"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_video_width"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:gravity="center_vertical|right"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1"
+                android:nextFocusForward="@id/tv_dialog_video_height"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_dialog_video_width"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_video_width"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_video_height"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/expect_height"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_video_width"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_video_height"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:gravity="center_vertical|right"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1"
+                android:nextFocusForward="@id/et_dialog_video_dpi"
+                android:textColor="@color/white"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_video_height"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_video_height"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_video_dpi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/expect_dpi"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_video_height"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_video_dpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:gravity="center_vertical|right"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_video_dpi"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_video_dpi"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_real_dpi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/real_dpi"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_video_dpi"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_real_dpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:gravity="center_vertical|right"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_real_dpi"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_real_dpi"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_video_fps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/expect_fps"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_real_dpi"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_video_fps"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:digits="0123456789"
+                android:gravity="center_vertical|right"
+                android:inputType="number"
+                android:maxLength="3"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_video_fps"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_video_fps"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_support_ap_connect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_support_ap"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_video_fps"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_support_ap_connect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_support_ap_connect"
+                app:layout_constraintRight_toRightOf="parent" />
+
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_allowed_channels"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/allowed_channel"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_support_ap_connect"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_allowed_channels_placeholder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/allowed_channel"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:visibility="invisible"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_allowed_channels"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <EditText
+                android:id="@+id/et_dialog_allowed_channels"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:digits="0123456789 "
+                android:gravity="center_vertical|right"
+                android:inputType="number|text"
+                android:maxLength="200"
+                android:maxLines="4"
+                android:textColor="@color/white"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_dialog_allowed_channels_placeholder"
+                app:layout_constraintLeft_toRightOf="@+id/tv_dialog_allowed_channels"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tv_dialog_allowed_channels" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_support_hevc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_support_hevc"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_allowed_channels_placeholder"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_support_hevc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_support_hevc"
+                app:layout_constraintRight_toRightOf="parent" />
+
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_support_app_fusion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_support_app_fusion"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_dialog_support_hevc"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_support_app_fusion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_support_app_fusion"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cstl_dialog_support_app_fusion_container"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_support_app_fusion">
+
+
+                <RadioGroup
+                    android:id="@+id/rg_fusion_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_radius_border"
+                    android:orientation="horizontal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+
+                    <RadioButton
+                        android:id="@+id/rb_fusion_fullscreen"
+                        style="@style/TextRadioStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fullscreen" />
+
+                    <RadioButton
+                        android:id="@+id/rb_fusion_window"
+                        style="@style/TextRadioStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/floating_window" />
+
+                </RadioGroup>
+
+                <RadioGroup
+                    android:id="@+id/rg_fusion_window_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_radius_border"
+                    android:orientation="horizontal"
+                    app:layout_constraintStart_toStartOf="@id/rg_fusion_mode"
+                    app:layout_constraintTop_toBottomOf="@+id/rg_fusion_mode">
+
+
+                    <RadioButton
+                        android:id="@+id/rb_window_normal"
+                        style="@style/TextRadioStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/window_normal" />
+
+                    <RadioButton
+                        android:id="@+id/rb_window_mirror"
+                        style="@style/TextRadioStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mirror_mode_phone" />
+
+                    <RadioButton
+                        android:id="@+id/rb_window_custom"
+                        style="@style/TextRadioStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mirror_mode_custom" />
+
+                </RadioGroup>
+
+                <com.bicv.carlink.widget.UCarAutoScaleTextView
+                    android:id="@+id/tv_dialog_support_app_fusion_multi_task"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="12dp"
+                    android:text="@string/is_support_multi_task"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:visibility="gone"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/rg_fusion_mode"
+                    app:lengthByChar="8"
+                    app:widthPercent=".24" />
+
+                <CheckBox
+                    android:id="@+id/cb_dialog_support_app_fusion_multi_task"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_support_app_fusion_multi_task"
+                    app:layout_constraintRight_toRightOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_support_poi_navi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_support_poi_navi"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cstl_dialog_support_app_fusion_container"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_support_poi_navi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_support_poi_navi"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_is_landscape"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_landscape"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_support_poi_navi"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_is_landscape"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_is_landscape"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_is_show_debug_panel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_show_debug_panel"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_is_landscape"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_is_show_debug_panel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_is_show_debug_panel"
+                app:layout_constraintRight_toRightOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_is_decode_optimization"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="12dp"
+                android:text="@string/is_decode_optimization"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_is_show_debug_panel"
+                app:lengthByChar="8"
+                app:widthPercent=".24" />
+
+            <CheckBox
+                android:id="@+id/cb_dialog_is_decode_optimization"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintBaseline_toBaselineOf="@+id/tv_dialog_is_decode_optimization"
+                app:layout_constraintRight_toRightOf="parent" />
+
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_line_one"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".48" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_line_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".52" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_done"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:background="@drawable/selector_bg_aero_button"
+                android:gravity="center"
+                android:paddingVertical="12dp"
+                android:text="@string/done"
+                android:textColor="@color/white"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/gd_vertical_line_one"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_is_decode_optimization"
+                app:widthPercent=".08" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_dialog_cancel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:background="@drawable/selector_bg_aero_button"
+                android:gravity="center"
+                android:paddingVertical="12dp"
+                android:text="@string/cancel"
+                android:textColor="@color/white"
+                app:layout_constraintLeft_toRightOf="@+id/gd_vertical_line_two"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_is_decode_optimization"
+                app:widthPercent=".08" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

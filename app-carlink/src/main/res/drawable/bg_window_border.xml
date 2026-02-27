@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke
+        android:width="@dimen/floating_window_border_width"
+        android:color="#AEAEAE" />
+    <corners android:radius="@dimen/floating_window_radius" />
+</shape>

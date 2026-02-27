@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="tab_height">64dp</dimen>
+    <dimen name="tab_item_padding">12dp</dimen>
+    <dimen name="drag_bar_height">8px</dimen>
+    <dimen name="drag_bar_action_btn_size">36dp</dimen>
+    <dimen name="capsule_action_btn_size">36dp</dimen>
+    <dimen name="capsule_padding">16dp</dimen>
+    <dimen name="floating_window_border_width">7dp</dimen>
+    <dimen name="floating_window_radius">18dp</dimen>
+
+
+    <!-- 对应1920x720配置-->
+    <dimen name="test_height">20dp</dimen>
+</resources>

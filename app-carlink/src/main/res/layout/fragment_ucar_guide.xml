@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_ucar_connect_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_color">
+
+        <com.bicv.carlink.widget.UCarAutoScaleTextView
+            android:id="@+id/tv_ucar_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/carLink"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/cl_info_container"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:widthPercent=".5" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_info_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_line_one"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".65" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_line_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".75" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/gd_vertical_line_third"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent=".90" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_device_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/gd_vertical_line_one"
+                app:layout_constraintTop_toTopOf="@+id/iv_usb_icon"
+                app:lengthByChar="8"
+                app:widthPercent=".26" />
+
+            <com.bicv.carlink.widget.UCarPinCodeView
+                android:id="@+id/upc_pin_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="@+id/gd_vertical_line_one"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_pin_code_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/wifi_connect_hint"
+                android:textColor="#DDffffff"
+                app:layout_constraintBottom_toBottomOf="@+id/ucar_usb_hint"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="@+id/gd_vertical_line_one"
+                app:widthPercent=".3" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/tv_primary_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_horizontal"
+                android:textColor="#F0F0F0"
+                android:textSize="18px"
+                app:calcMode="BY_SIZE"
+                app:calcTextSizeBySize="1280"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="@+id/gd_vertical_line_one"
+                app:layout_constraintTop_toBottomOf="@+id/tv_pin_code_hint" />
+
+            <View
+                android:layout_width="1px"
+                android:layout_height="100dp"
+                android:background="#88F0F0F0"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toLeftOf="@+id/gd_vertical_line_one"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/iv_usb_icon"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/connector"
+                app:layout_constraintLeft_toRightOf="@+id/gd_vertical_line_two"
+                app:layout_constraintRight_toLeftOf="@id/gd_vertical_line_third"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.bicv.carlink.widget.UCarAutoScaleTextView
+                android:id="@+id/ucar_usb_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/usb_usb_hint"
+                app:layout_constraintLeft_toRightOf="@+id/gd_vertical_line_two"
+                app:layout_constraintRight_toLeftOf="@id/gd_vertical_line_third"
+                app:layout_constraintTop_toBottomOf="@+id/iv_usb_icon"
+                app:widthPercent=".20" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.bicv.carlink.widget.UCarAutoScaleTextView
+            android:id="@+id/tv_exit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/selector_bg_aero_button"
+            android:foreground="?selectableItemBackground"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="42dp"
+            android:paddingVertical="12dp"
+            android:text="@string/exit"
+            android:textColor="#F0F0F0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cl_info_container"
+            app:widthPercent=".05" />
+
+        <com.bicv.carlink.widget.UCarAutoScaleTextView
+            android:id="@+id/tv_sdk_version"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="#F0F0F0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:widthPercent=".2" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

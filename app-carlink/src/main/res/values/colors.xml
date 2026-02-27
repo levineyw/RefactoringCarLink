@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#008577</color>
+    <color name="colorPrimaryDark">#00574B</color>
+    <color name="colorAccent">#666666</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="darker_white">#FFE0E0E0</color>
+    <color name="gray">#FF9C9B9B</color>
+    <color name="bg_color">#404142</color>
+    <color name="splash_color">#E2E4E6</color>
+    <color name="darker_green">#00A100</color>
+    <color name="darker_red">#D30000</color>
+    <color name="darker_blue">#0066FF</color>
+    <color name="darker_blue_pressed">#004CBD</color>
+    <color name="car_link_notification_bg">#F6F6F6</color>
+    <color name="car_link_notification_second_action_bg">#FFFFFF</color>
+    <color name="car_link_notification_second_action_bg_pressed">#F1F1F1</color>
+    <color name="btn_color_333333">#333333</color>
+    <color name="btn_color_888888">#888888</color>
+    <color name="highlight_color">#0066FF</color>
+    <color name="text_color_666666">#666666</color>
+    <color name="color_000000_90">#E6000000</color>
+    <color name="color_000000_54">#8A000000</color>
+    <color name="color_000000_20">#33000000</color>
+    <color name="color_000000_12">#1F000000</color>
+    <color name="color_FFFFFF_33">#33FFFFFF</color>
+    <color name="color_E6F3FE">#F2F9FF</color>
+</resources>

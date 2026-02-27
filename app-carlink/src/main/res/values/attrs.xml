@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="widthPercent" format="float" />
+    <declare-styleable name="UCarAutoScaleTextView">
+        <attr name="widthPercent" />
+        <attr name="lengthByChar" format="integer" />
+        <attr name="calcTextSizeBySize" format="integer" />
+        <attr name="calcMode" format="enum">
+            <enum name="BY_WIDTH" value="0" />
+            <enum name="BY_SIZE" value="1" />
+        </attr>
+    </declare-styleable>
+    <declare-styleable name="UCarPinCodeView">
+        <attr name="widthPercent" />
+    </declare-styleable>
+</resources>

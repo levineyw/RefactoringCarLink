@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gd_bar_vertical_line_09"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".09" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gd_bar_horizontal_line_29"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".29" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gd_bar_horizontal_line_71"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent=".71" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gd_bar_vertical_line_77"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".77" />
+
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gd_bar_vertical_line_91"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent=".91" />
+
+
+    <com.bicv.carlink.widget.UCarAutoScaleTextView
+        android:id="@+id/tv_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:textColor="@color/highlight_color"
+        android:textFontWeight="400"
+        android:textSize="16px"
+        app:calcMode="BY_SIZE"
+        app:calcTextSizeBySize="1280"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/gd_bar_vertical_line_09"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/mirror_mode_phone" />
+
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_selected"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/gd_bar_horizontal_line_71"
+        app:layout_constraintEnd_toStartOf="@id/gd_bar_vertical_line_91"
+        app:layout_constraintStart_toEndOf="@id/gd_bar_vertical_line_77"
+        app:layout_constraintTop_toBottomOf="@id/gd_bar_horizontal_line_29"
+        app:srcCompat="@drawable/ic_sleected" />
+
+    <View
+        android:id="@+id/view_divider"
+        android:layout_width="0dp"
+        android:layout_height="0.5dp"
+        android:background="@color/color_000000_12"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/gd_bar_vertical_line_91"
+        app:layout_constraintStart_toEndOf="@id/gd_bar_vertical_line_09" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
